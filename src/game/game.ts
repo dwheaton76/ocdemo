@@ -264,7 +264,7 @@ export class Game {
   }
 
   private cleanupFallen() {
-    const fell = (x: number, y: number) => y < -4 || x < -6 || x > 20;
+    const fell = (x: number, y: number) => y < -4 || x < -5 || x > 16;
     const remainingGrumpies: Creature[] = [];
     for (const g of this.grumpies) {
       const t = g.body.translation();

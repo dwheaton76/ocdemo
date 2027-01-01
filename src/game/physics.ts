@@ -27,9 +27,9 @@ export async function initPhysics(): Promise<PhysicsWorld> {
 
 export function makeGround(R: Rapier, world: RAPIER.World) {
   // Main play platform (wide enough for sling + structures, but with edges so things can fall off)
-  const bodyDesc = R.RigidBodyDesc.fixed().setTranslation(7, -0.25, 0);
+  const bodyDesc = R.RigidBodyDesc.fixed().setTranslation(6.5, -0.25, 0);
   const body = world.createRigidBody(bodyDesc);
-  const collider = R.ColliderDesc.cuboid(10, 0.25, 4).setFriction(1.0).setRestitution(0.2);
+  const collider = R.ColliderDesc.cuboid(8.5, 0.25, 4).setFriction(1.0).setRestitution(0.2);
   world.createCollider(collider, body);
   return body;
 }

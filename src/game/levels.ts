@@ -9,12 +9,9 @@ export const PICNIC_PANIC: LevelDef[] = [
       { shape: 'circle', belt: 'horizontal' },
       { shape: 'square', belt: 'vertical' },
     ],
-    grumpies: [{ shape: 'circle', belt: 'horizontal', x: 8, y: 3.25 }],
+    grumpies: [{ shape: 'circle', belt: 'horizontal', x: 9, y: 1.55 }],
     blocks: [
-      { kind: 'wood', x: 8, y: 0.5, w: 2.4, h: 0.4 },
-      { kind: 'wood', x: 7.2, y: 1.4, w: 0.4, h: 1.4 },
-      { kind: 'wood', x: 8.8, y: 1.4, w: 0.4, h: 1.4 },
-      { kind: 'wood', x: 8, y: 2.3, w: 2.4, h: 0.4 },
+      { kind: 'wood', x: 9, y: 0.5, w: 2.4, h: 0.4 },
     ],
   },
   {

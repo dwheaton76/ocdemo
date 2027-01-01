@@ -31,18 +31,18 @@ export function createScene(canvas: HTMLCanvasElement): GameScene {
   scene.add(sun);
 
   // Ground (platform with edges so things can fall off)
-  const groundGeo = new THREE.BoxGeometry(20, 2, 8);
+  const groundGeo = new THREE.BoxGeometry(17, 2, 8);
   const groundMat = new THREE.MeshLambertMaterial({ color: 0x7ed957 });
   const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.position.set(7, -1.2, 0);
+  ground.position.set(6.5, -1.2, 0);
   scene.add(ground);
 
   // Dirt strip
   const dirt = new THREE.Mesh(
-    new THREE.BoxGeometry(20, 0.6, 8.1),
+    new THREE.BoxGeometry(17, 0.6, 8.1),
     new THREE.MeshLambertMaterial({ color: 0xc38e5d }),
   );
-  dirt.position.set(7, -0.35, 0);
+  dirt.position.set(6.5, -0.35, 0);
   scene.add(dirt);
 
   // Small picnic blanket hint

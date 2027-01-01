@@ -14,6 +14,7 @@ export function createUI(root: HTMLElement, game: Game) {
         <div id="grumpies-left" class="pill"></div>
       </div>
     </div>
+    <div id="message" class="message hidden"></div>
     <div id="overlay" class="overlay"></div>
   `;
 
@@ -23,6 +24,7 @@ export function createUI(root: HTMLElement, game: Game) {
   const grumpiesLeft = root.querySelector('#grumpies-left') as HTMLDivElement;
   const overlay = root.querySelector('#overlay') as HTMLDivElement;
   const btnMap = root.querySelector('#btn-map') as HTMLButtonElement;
+  const message = root.querySelector('#message') as HTMLDivElement;
 
   btnMap.addEventListener('click', () => game.showMap());
 
@@ -32,6 +34,7 @@ export function createUI(root: HTMLElement, game: Game) {
 
   function renderMap() {
     hud.classList.add('hidden');
+    message.classList.add('hidden');
     const levels = game.getLevels();
     overlay.className = 'overlay show';
     overlay.innerHTML = `
@@ -68,10 +71,14 @@ export function createUI(root: HTMLElement, game: Game) {
     levelName.textContent = snap.level.name;
     crewLeft.textContent = `Crew: ${snap.creaturesLeft}`;
     grumpiesLeft.textContent = `Grumpies: ${snap.grumpiesLeft}`;
+    const msg = snap.message || (snap.status === 'aiming' ? 'Drag to aim, release to fling!' : '');
+    message.textContent = msg;
+    message.classList.toggle('hidden', !msg);
   }
 
   function renderEnd(snap: GameSnapshot) {
     renderHud(snap);
+    message.classList.add('hidden');
     overlay.className = 'overlay show';
     const won = snap.status === 'won';
     overlay.innerHTML = `
