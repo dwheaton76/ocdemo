@@ -1,7 +1,9 @@
 import './style.css';
 import * as THREE from 'three';
 import { createScene } from './game/scene';
-import { initPhysics, makeBox, makeGround } from './game/physics';
+import { initPhysics, makeGround } from './game/physics';
+import { createCreature, syncCreatureMesh } from './game/creatures';
+import type { CreatureSpec } from './game/types';
 
 const canvasEl = document.getElementById('game');
 if (!(canvasEl instanceof HTMLCanvasElement)) {
@@ -16,23 +18,27 @@ async function boot() {
   const physics = await initPhysics();
   makeGround(physics.RAPIER, physics.world);
 
-  // Temporary test box (removed/replaced in later tasks)
-  const body = makeBox(physics.RAPIER, physics.world, { x: 4, y: 6, w: 1, h: 1, density: 1, friction: 0.8, restitution: 0.2 });
-  const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(1, 1, 1),
-    new THREE.MeshLambertMaterial({ color: 0xff8a3d }),
+  const specs: CreatureSpec[] = [
+    { id: 'c1', shape: 'circle', belt: 'horizontal', color: 0xffd166, role: 'crew' },
+    { id: 'c2', shape: 'square', belt: 'vertical', color: 0x06d6a0, role: 'crew' },
+    { id: 'c3', shape: 'triangle', belt: 'horizontal', color: 0x118ab2, role: 'grumpy' },
+  ];
+  const creatures = specs.map((spec, i) =>
+    createCreature({
+      spec,
+      position: { x: 3 + i * 2, y: 5 + i * 0.5 },
+      RAPIER: physics.RAPIER,
+      world: physics.world,
+      scene: gameScene.scene,
+    }),
   );
-  gameScene.scene.add(mesh);
 
   let last = performance.now();
   function loop(now: number) {
     const dt = (now - last) / 1000;
     last = now;
     physics.step(dt);
-    const t = body.translation();
-    const r = body.rotation();
-    mesh.position.set(t.x, t.y, 0);
-    mesh.quaternion.set(r.x, r.y, r.z, r.w);
+    for (const c of creatures) syncCreatureMesh(c);
     gameScene.render();
     requestAnimationFrame(loop);
   }
