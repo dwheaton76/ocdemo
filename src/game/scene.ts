@@ -30,20 +30,28 @@ export function createScene(canvas: HTMLCanvasElement): GameScene {
   sun.position.set(-5, 10, 12);
   scene.add(sun);
 
-  // Ground
-  const groundGeo = new THREE.BoxGeometry(60, 2, 8);
+  // Ground (platform with edges so things can fall off)
+  const groundGeo = new THREE.BoxGeometry(20, 2, 8);
   const groundMat = new THREE.MeshLambertMaterial({ color: 0x7ed957 });
   const ground = new THREE.Mesh(groundGeo, groundMat);
-  ground.position.set(8, -1.2, 0);
+  ground.position.set(7, -1.2, 0);
   scene.add(ground);
 
   // Dirt strip
   const dirt = new THREE.Mesh(
-    new THREE.BoxGeometry(60, 0.6, 8.1),
+    new THREE.BoxGeometry(20, 0.6, 8.1),
     new THREE.MeshLambertMaterial({ color: 0xc38e5d }),
   );
-  dirt.position.set(8, -0.35, 0);
+  dirt.position.set(7, -0.35, 0);
   scene.add(dirt);
+
+  // Small picnic blanket hint
+  const blanket = new THREE.Mesh(
+    new THREE.BoxGeometry(4, 0.05, 3),
+    new THREE.MeshLambertMaterial({ color: 0xff6b6b }),
+  );
+  blanket.position.set(8.5, 0.03, 1.2);
+  scene.add(blanket);
 
   // Decorative clouds
   const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff });

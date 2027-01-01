@@ -91,7 +91,7 @@ export function attachSlingshot(opts: SlingshotOpts) {
       pull.set(0, 0);
       return;
     }
-    const strength = 7.5;
+    const strength = 8.5;
     const impulse = { x: -pull.x * strength, y: -pull.y * strength, z: 0 };
     active.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     active.body.applyImpulse(impulse, true);

@@ -38,7 +38,7 @@ export function createUI(root: HTMLElement, game: Game) {
       <div class="panel map-panel">
         <h1>Belt Creatures</h1>
         <p class="subtitle">Picnic Panic</p>
-        <p class="tagline">Fling your belt crew. Bonk the Grumpies. Beat your best!</p>
+        <p class="tagline">Fling your belt crew. Knock every Grumpy off the picnic table to win. Beat your best score!</p>
         <div class="level-grid">
           ${levels
             .map((l) => {

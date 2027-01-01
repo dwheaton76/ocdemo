@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { createCreature, removeCreature, syncCreatureMesh, applyLaunchBoost, shapeRadius } from './creatures';
 import { PICNIC_PANIC } from './levels';
@@ -264,11 +264,11 @@ export class Game {
   }
 
   private cleanupFallen() {
-    const fell = (y: number) => y < -3;
+    const fell = (x: number, y: number) => y < -4 || x < -6 || x > 20;
     const remainingGrumpies: Creature[] = [];
     for (const g of this.grumpies) {
       const t = g.body.translation();
-      if (fell(t.y)) {
+      if (fell(t.x, t.y)) {
         removeCreature(this.world, this.scene.scene, g);
       } else {
         remainingGrumpies.push(g);
@@ -279,7 +279,7 @@ export class Game {
     const remainingBlocks: { mesh: THREE.Mesh; body: RAPIER.RigidBody }[] = [];
     for (const b of this.blocks) {
       const t = b.body.translation();
-      if (fell(t.y)) {
+      if (fell(t.x, t.y)) {
         this.scene.scene.remove(b.mesh);
         this.world.removeRigidBody(b.body);
       } else {
@@ -292,7 +292,7 @@ export class Game {
     const remainingCreatures: Creature[] = [];
     for (const c of this.creatures) {
       const t = c.body.translation();
-      const isFallenLaunched = fell(t.y) && c !== this.active;
+      const isFallenLaunched = fell(t.x, t.y) && c !== this.active;
       if (isFallenLaunched) {
         removeCreature(this.world, this.scene.scene, c);
       } else {
