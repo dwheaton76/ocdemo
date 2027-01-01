@@ -1,48 +1,47 @@
 import './style.css';
-import * as THREE from 'three';
 import { createScene } from './game/scene';
-import { initPhysics, makeGround } from './game/physics';
-import { createCreature, syncCreatureMesh } from './game/creatures';
-import type { CreatureSpec } from './game/types';
+import { Game } from './game/game';
+import { createUI } from './game/ui';
+import type { GameSnapshot } from './game/game';
 
 const canvasEl = document.getElementById('game');
 if (!(canvasEl instanceof HTMLCanvasElement)) {
   throw new Error('Missing #game canvas');
 }
 const canvas = canvasEl;
+const uiRootEl = document.getElementById('ui');
+if (!(uiRootEl instanceof HTMLDivElement)) {
+  throw new Error('Missing #ui root');
+}
+const uiRoot = uiRootEl;
 
 async function boot() {
-  const gameScene = createScene(canvas);
-  window.addEventListener('resize', gameScene.resize);
+  const scene = createScene(canvas);
+  window.addEventListener('resize', scene.resize);
 
-  const physics = await initPhysics();
-  makeGround(physics.RAPIER, physics.world);
+  const game = new Game(scene, {
+    onChange: (snap: GameSnapshot) => ui.update(snap),
+  });
+  const ui = createUI(uiRoot, game);
 
-  const specs: CreatureSpec[] = [
-    { id: 'c1', shape: 'circle', belt: 'horizontal', color: 0xffd166, role: 'crew' },
-    { id: 'c2', shape: 'square', belt: 'vertical', color: 0x06d6a0, role: 'crew' },
-    { id: 'c3', shape: 'triangle', belt: 'horizontal', color: 0x118ab2, role: 'grumpy' },
-  ];
-  const creatures = specs.map((spec, i) =>
-    createCreature({
-      spec,
-      position: { x: 3 + i * 2, y: 5 + i * 0.5 },
-      RAPIER: physics.RAPIER,
-      world: physics.world,
-      scene: gameScene.scene,
-    }),
-  );
+  await game.init();
+  game.showMap();
 
   let last = performance.now();
   function loop(now: number) {
     const dt = (now - last) / 1000;
     last = now;
-    physics.step(dt);
-    for (const c of creatures) syncCreatureMesh(c);
-    gameScene.render();
+    game.update(dt);
+    scene.render();
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 }
 
-void boot();
+void boot().catch((err) => {
+  console.error(err);
+  const msg = document.createElement('div');
+  msg.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;font:18px/1.4 Trebuchet MS,sans-serif;color:#2b2b2b;background:#9be7ff;';
+  msg.textContent = 'Oops! Could not start Belt Creatures. Please refresh.';
+  document.body.appendChild(msg);
+});
