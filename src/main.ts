@@ -18,6 +18,7 @@ const uiRoot = uiRootEl;
 async function boot() {
   const scene = createScene(canvas);
   window.addEventListener('resize', scene.resize);
+  window.addEventListener('orientationchange', () => setTimeout(scene.resize, 50));
 
   const game = new Game(scene, {
     onChange: (snap: GameSnapshot) => ui.update(snap),
