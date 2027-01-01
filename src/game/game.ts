@@ -287,6 +287,20 @@ export class Game {
       }
     }
     this.blocks = remainingBlocks;
+
+    // Clean up launched crew that fell out of the world (keep active aiming creature)
+    const remainingCreatures: Creature[] = [];
+    for (const c of this.creatures) {
+      const t = c.body.translation();
+      const isFallenLaunched = fell(t.y) && c !== this.active;
+      if (isFallenLaunched) {
+        removeCreature(this.world, this.scene.scene, c);
+      } else {
+        remainingCreatures.push(c);
+      }
+    }
+    this.creatures = remainingCreatures;
+    this.launched = this.launched.filter((c) => this.creatures.includes(c));
   }
 
   private checkOutcome() {

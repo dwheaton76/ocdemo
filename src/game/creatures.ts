@@ -120,8 +120,9 @@ export function createCreature(opts: CreateCreatureOpts): Creature {
   desc
     .setTranslation(position.x, position.y, 0)
     .setLinearDamping(bp.linearDamping)
-    .setAngularDamping(bp.angularDamping);
-  desc.enabledRotations(true, true, false); // allow Z rotation only meaningful; keep simple
+    .setAngularDamping(bp.angularDamping)
+    .enabledTranslations(true, true, false)
+    .enabledRotations(false, false, true); // side-view 2D: roll on Z only
   const body = world.createRigidBody(desc);
 
   // Collider by shape (simple/stable)
@@ -143,8 +144,9 @@ export function createCreature(opts: CreateCreatureOpts): Creature {
     .setRestitution((sp.restitution + bp.restitution) / 2);
   world.createCollider(colliderDesc, body);
 
-  // lock to 2D plane
+  // lock to 2D plane (XY movement, Z roll only)
   body.setEnabledTranslations(true, true, false, true);
+  body.setEnabledRotations(false, false, true, true);
 
   return { spec, mesh, body, radius: r };
 }

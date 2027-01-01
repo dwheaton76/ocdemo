@@ -53,12 +53,15 @@ export function makeBox(R: Rapier, world: RAPIER.World, opts: BoxOpts) {
   if (opts.angle) desc.setRotation({ x: 0, y: 0, z: Math.sin(opts.angle / 2), w: Math.cos(opts.angle / 2) });
   if (opts.linearDamping !== undefined) desc.setLinearDamping(opts.linearDamping);
   if (opts.angularDamping !== undefined) desc.setAngularDamping(opts.angularDamping);
+  desc.enabledTranslations(true, true, false).enabledRotations(false, false, true);
   const body = world.createRigidBody(desc);
   let col = R.ColliderDesc.cuboid(opts.w / 2, opts.h / 2, 0.5);
   if (opts.density !== undefined) col = col.setDensity(opts.density);
   if (opts.friction !== undefined) col = col.setFriction(opts.friction);
   if (opts.restitution !== undefined) col = col.setRestitution(opts.restitution);
   world.createCollider(col, body);
+  body.setEnabledTranslations(true, true, false, true);
+  body.setEnabledRotations(false, false, true, true);
   return body;
 }
 
@@ -77,14 +80,17 @@ export function makeBall(R: Rapier, world: RAPIER.World, opts: BallOpts) {
   const desc = R.RigidBodyDesc.dynamic()
     .setTranslation(opts.x, opts.y, 0)
     .setLinearDamping(opts.linearDamping ?? 0.2)
-    .setAngularDamping(opts.angularDamping ?? 0.5);
+    .setAngularDamping(opts.angularDamping ?? 0.5)
+    .enabledTranslations(true, true, false)
+    .enabledRotations(false, false, true);
   const body = world.createRigidBody(desc);
   let col = R.ColliderDesc.ball(opts.r);
   if (opts.density !== undefined) col = col.setDensity(opts.density);
   if (opts.friction !== undefined) col = col.setFriction(opts.friction);
   if (opts.restitution !== undefined) col = col.setRestitution(opts.restitution);
-  // Lock Z translation/rotations to keep side-view 2D play
-  body.setEnabledRotations(true, true, false, true);
   world.createCollider(col, body);
+  // Lock to side-view 2D plane (XY movement, Z roll only)
+  body.setEnabledTranslations(true, true, false, true);
+  body.setEnabledRotations(false, false, true, true);
   return body;
 }
